@@ -182,7 +182,7 @@ function describe(code, isDay = 1) {
       if (!response.ok) throw new Error("Réponse météo indisponible (" + response.status + ")");
       const data = await response.json();
       const c = data.current, h = data.hourly, d = data.daily;
-      const [desc, icon] = describe(c.weather_code; c.is_day);
+      const [desc, icon] = describe(c.weather_code, c.is_day);
       $("temperature").textContent = round(c.temperature_2m) + "°";
       $("description").textContent = desc;
       $("current-icon").textContent = icon;
