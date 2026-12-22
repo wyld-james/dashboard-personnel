@@ -772,13 +772,15 @@
     }).format(new Date(iso));
   }
 
-  function dayLabel(iso) {
-    return new Intl.DateTimeFormat("fr-CA", {
-      weekday: "short",
-      day: "numeric",
-      timeZone: "America/Toronto"
-    }).format(new Date(iso));
-  }
+function dayLabel(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+
+  return new Intl.DateTimeFormat("fr-CA", {
+    weekday: "short",
+    day: "numeric"
+  }).format(date);
+}
 
   function formatDate(iso) {
     return new Intl.DateTimeFormat("fr-CA", {
