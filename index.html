@@ -221,8 +221,91 @@ function describe(code, isDay = 1) {
   }
   function setStatus(message) { $("status").textContent = message; }
 
+
+async function loadStationObservations() {
+  const fields = [
+    "date_tm-value",
+    "stn_nam-value",
+    "air_temp",
+    "rel_hum",
+    "dwpt_temp",
+    "avg_wnd_spd_10m_pst10mts",
+    "avg_wnd_dir_10m_pst10mts",
+    "stn_pres",
+    "pcpn_amt_pst1hr",
+    "snw_dpth"
+  ];
+
+  const params = new URLSearchParams({
+    f: "json",
+    limit: "5",
+    sortby: "-date_tm-value",
+    url: "CWTA",
+    "_is-minutely_obs-value": "true",
+    properties: fields.join(",")
+  });
+
+  try {
+    const response = await fetch(
+      "https://api.weather.gc.ca/collections/swob-realtime/items?" + params
+    );
+
+    if (!response.ok) {
+      throw new Error("Erreur API (" + response.status + ")");
+    }
+
+    const data = await response.json();
+
+    if (!data.features || data.features.length === 0) {
+      throw new Error("Aucune observation disponible");
+    }
+
+    const obs = data.features[0].properties;
+
+    const value = (number, decimals = 1) =>
+      number == null || !Number.isFinite(Number(number))
+        ? "—"
+        : Number(number).toFixed(decimals);
+
+    function compass(degrees) {
+      if (degrees == null || !Number.isFinite(Number(degrees))) return "—";
+      const directions = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+      return directions[Math.round(Number(degrees) / 45) % 8];
+    }
+
+    $("station-temp").textContent = value(obs.air_temp) + " °C";
+    $("station-humidity").textContent = value(obs.rel_hum, 0) + " %";
+    $("station-wind").textContent =
+      value(obs.avg_wnd_spd_10m_pst10mts) + " km/h";
+    $("station-direction").textContent =
+      compass(obs.avg_wnd_dir_10m_pst10mts) +
+      (obs.avg_wnd_dir_10m_pst10mts != null
+        ? " (" + value(obs.avg_wnd_dir_10m_pst10mts, 0) + "°)"
+        : "");
+    $("station-dew").textContent = value(obs.dwpt_temp) + " °C";
+    $("station-pressure").textContent = value(obs.stn_pres) + " hPa";
+    $("station-precip").textContent = value(obs.pcpn_amt_pst1hr) + " mm";
+    $("station-snow").textContent = value(obs.snw_dpth, 0) + " cm";
+
+    const observedAt = new Intl.DateTimeFormat("fr-CA", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "America/Toronto"
+    }).format(new Date(obs["date_tm-value"]));
+
+    $("station-updated").textContent =
+      "Dernière observation : " + observedAt +
+      " · " + (obs["stn_nam-value"] || "Station McTavish");
+
+  } catch (error) {
+    $("station-updated").textContent =
+      "Observations indisponibles : " + error.message;
+  }
+}
+
   async function loadWeather() {
     $("refresh").disabled = true;
+      loadStationObservations();
     setStatus("Récupération des prévisions…");
     const params = new URLSearchParams({
       latitude, longitude,
