@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -8,88 +9,302 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1220; --panel: #131f31; --panel2: #1a2940;
-      --text: #edf4ff; --muted: #a8b7cc; --line: #2a3a52;
-      --accent: #79c8f2; --accent2: #a7dfd2; --warning: #f2c879;
+      --bg: #0b1220;
+      --panel: #131f31;
+      --panel2: #1a2940;
+      --text: #edf4ff;
+      --muted: #a8b7cc;
+      --line: #2a3a52;
+      --accent: #79c8f2;
+      --accent2: #a7dfd2;
+      --warning: #f2c879;
     }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0; min-height: 100vh; background:
-      radial-gradient(ellipse at 80% 0%, #1b3550 0, transparent 42%), var(--bg);
-      color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 80% 0%, #1b3550 0, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main { width: min(1120px, 100%); margin: auto; padding: 24px; }
-    header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
-    h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin:0; letter-spacing:-.04em; }
-    h2 { font-size:1rem; margin:0 0 16px; color:var(--muted); font-weight:650; }
-    p { margin:.25rem 0; }
-    .sub { color:var(--muted); font-size:.9rem; }
-    .pill { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:#122238; padding:7px 11px; border-radius:999px; color:var(--muted); font-size:.8rem; }
-    .dot { width:7px; height:7px; background:var(--accent2); border-radius:50%; }
-    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; }
-    .card { background:linear-gradient(145deg, rgba(25,41,63,.97), rgba(17,29,46,.97)); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 12px 35px #0002; }
-    .hero { grid-column:span 7; min-height:245px; display:flex; flex-direction:column; justify-content:space-between; }
-    .details { grid-column:span 5; }
-    .hourly, .week { grid-column:span 12; }
-    .hero-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
-    .temp { font-size:clamp(3.6rem, 9vw, 6rem); line-height:1; font-weight:650; letter-spacing:-.075em; margin:10px 0; }
-    .weather-icon { font-size:4.5rem; filter:drop-shadow(0 8px 16px #0004); }
-    .summary { font-size:1.1rem; font-weight:600; }
-    .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    .metric { background:rgba(255,255,255,.035); border:1px solid #ffffff0b; border-radius:12px; padding:12px; }
-    .metric-label { color:var(--muted); font-size:.78rem; }
-    .metric-value { font-size:1.25rem; font-weight:650; margin-top:3px; }
-    .hour-list { display:grid; grid-template-columns:repeat(8,minmax(82px,1fr)); gap:8px; overflow-x:auto; padding-bottom:4px; }
-    .hour { text-align:center; padding:12px 7px; background:#ffffff08; border-radius:12px; }
-    .hour .ico { font-size:1.45rem; margin:8px 0; }
-    .hour strong { display:block; font-size:1rem; }
-    .hour small { color:var(--muted); }
-    .days { display:grid; grid-template-columns:repeat(7,minmax(90px,1fr)); gap:8px; overflow-x:auto; }
-    .day { text-align:center; padding:12px 8px; border-radius:12px; background:#ffffff08; }
-    .day .ico { font-size:1.5rem; margin:7px 0; }
-    .day .range { font-weight:650; }
-    .day small { color:var(--muted); display:block; }
-    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    button { color:var(--text); background:#203650; border:1px solid #39516f; border-radius:10px; padding:9px 12px; font:inherit; font-size:.85rem; cursor:pointer; }
-    button:hover { background:#294766; }
-    button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    .status { margin-top:14px; color:var(--muted); font-size:.82rem; min-height:1.3em; }
-    .footer { margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.78rem; }
-    a { color:var(--accent); }
-    .observations {
-  grid-column: span 12;
-}
-.station-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-    
-.event-list {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: grid;
-  gap: 10px;
-}
-.event-list li {
-  background: rgba(255,255,255,.035);
-  border: 1px solid #ffffff0b;
-  border-radius: 12px;
-  padding: 12px;
-}
+
+    main {
+      width: min(1120px, 100%);
+      margin: auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      margin: 0;
+      letter-spacing: -.04em;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    p { margin: .25rem 0; }
+
+    .sub {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      background: #122238;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent2);
+      border-radius: 50%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(25,41,63,.97), rgba(17,29,46,.97));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 35px #0002;
+    }
+
+    .hero {
+      grid-column: span 7;
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .details { grid-column: span 5; }
+
+    .observations, .hourly, .week {
+      grid-column: span 12;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .temp {
+      font-size: clamp(3.6rem, 9vw, 6rem);
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: -.075em;
+      margin: 10px 0;
+    }
+
+    .weather-icon {
+      font-size: 4.5rem;
+      filter: drop-shadow(0 8px 16px #0004);
+    }
+
+    .summary {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      background: rgba(255,255,255,.035);
+      border: 1px solid #ffffff0b;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 650;
+      margin-top: 3px;
+    }
+
+    .station-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .event-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .event-list li {
+      background: rgba(255,255,255,.035);
+      border: 1px solid #ffffff0b;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .event-icon {
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .event-list strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hour-list {
+      display: grid;
+      grid-template-columns: repeat(8,minmax(82px,1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .hour {
+      text-align: center;
+      padding: 12px 7px;
+      background: #ffffff08;
+      border-radius: 12px;
+    }
+
+    .hour .ico {
+      font-size: 1.45rem;
+      margin: 8px 0;
+    }
+
+    .hour strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .hour small { color: var(--muted); }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7,minmax(90px,1fr));
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .day {
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #ffffff08;
+    }
+
+    .day .ico {
+      font-size: 1.5rem;
+      margin: 7px 0;
+    }
+
+    .day .range { font-weight: 650; }
+
+    .day small {
+      color: var(--muted);
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      color: var(--text);
+      background: #203650;
+      border: 1px solid #39516f;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    button:hover { background: #294766; }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .status {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .82rem;
+      min-height: 1.3em;
+    }
+
+    .footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    a { color: var(--accent); }
 
     @media(max-width:760px) {
-      main { padding:16px; }
-      header { flex-direction:column; }
-      .hero,.details { grid-column:span 12; }
-      .hour-list { grid-template-columns:repeat(8,82px); }
-      .days { grid-template-columns:repeat(7,90px); }
+      main { padding: 16px; }
+      header { flex-direction: column; }
+      .hero, .details { grid-column: span 12; }
+      .hour-list { grid-template-columns: repeat(8,82px); }
+      .days { grid-template-columns: repeat(7,90px); }
     }
   </style>
 </head>
+
 <body>
 <main>
   <header>
@@ -99,6 +314,7 @@
       <p class="sub">Villeray Ouest · Montréal, Québec</p>
       <p class="sub" id="updated">Chargement des données…</p>
     </div>
+
     <div class="toolbar">
       <button id="refresh">↻ Actualiser</button>
       <button id="locate">◎ Utiliser ma position</button>
@@ -122,73 +338,92 @@
     <article class="card details">
       <h2>Conditions</h2>
       <div class="metrics">
-        <div class="metric"><div class="metric-label">Vent</div><div class="metric-value" id="wind">—</div></div>
-        <div class="metric"><div class="metric-label">Rafales</div><div class="metric-value" id="gust">—</div></div>
-        <div class="metric"><div class="metric-label">Humidité</div><div class="metric-value" id="humidity">—</div></div>
-        <div class="metric"><div class="metric-label">Point de rosée</div><div class="metric-value" id="dew">—</div></div>
-        <div class="metric"><div class="metric-label">Précipitations (heure)</div><div class="metric-value" id="precip">—</div></div>
-        <div class="metric"><div class="metric-label">Pression</div><div class="metric-value" id="pressure">—</div></div>
+        <div class="metric">
+          <div class="metric-label">Vent</div>
+          <div class="metric-value" id="wind">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Rafales</div>
+          <div class="metric-value" id="gust">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Humidité</div>
+          <div class="metric-value" id="humidity">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Point de rosée</div>
+          <div class="metric-value" id="dew">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Précipitations (heure)</div>
+          <div class="metric-value" id="precip">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Pression</div>
+          <div class="metric-value" id="pressure">—</div>
+        </div>
       </div>
     </article>
-    
-<article class="card observations">
-  <div class="station-heading">
-    <div>
-      <h2>Observations réelles · Station McTavish</h2>
-      <p class="sub">Environnement et Changement climatique Canada</p>
-    </div>
-    <span class="pill"><span class="dot"></span> Station météo</span>
-  </div>
 
-  <div class="metrics">
-    <div class="metric">
-      <div class="metric-label">Température</div>
-      <div class="metric-value" id="station-temp">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Humidité</div>
-      <div class="metric-value" id="station-humidity">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Vent</div>
-      <div class="metric-value" id="station-wind">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Direction</div>
-      <div class="metric-value" id="station-direction">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Point de rosée</div>
-      <div class="metric-value" id="station-dew">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Pression à la station</div>
-      <div class="metric-value" id="station-pressure">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Précipitations (1 h)</div>
-      <div class="metric-value" id="station-precip">—</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">Neige au sol</div>
-      <div class="metric-value" id="station-snow">—</div>
-    </div>
-  </div>
+    <article class="card observations">
+      <div class="station-heading">
+        <div>
+          <h2>Observations réelles · Station McTavish</h2>
+          <p class="sub">Environnement et Changement climatique Canada</p>
+        </div>
+        <span class="pill"><span class="dot"></span> Station météo</span>
+      </div>
 
-  <p class="sub" id="station-updated">En attente des observations…</p>
-</article>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Température</div>
+          <div class="metric-value" id="station-temp">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Humidité</div>
+          <div class="metric-value" id="station-humidity">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Vent</div>
+          <div class="metric-value" id="station-wind">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Direction</div>
+          <div class="metric-value" id="station-direction">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Point de rosée</div>
+          <div class="metric-value" id="station-dew">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Pression à la station</div>
+          <div class="metric-value" id="station-pressure">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Précipitations (1 h)</div>
+          <div class="metric-value" id="station-precip">—</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Neige au sol</div>
+          <div class="metric-value" id="station-snow">—</div>
+        </div>
+      </div>
 
+      <p class="sub" id="station-updated">En attente des observations…</p>
+    </article>
 
-<article class="card observations">
-  <h2>Ce qui s'est passé récemment</h2>
-  <p class="sub" id="history-period">Analyse des dernières 24 heures…</p>
-  <ul class="event-list" id="history-events">
-    <li>Récupération de l'historique météo…</li>
-  </ul>
-  <p class="sub" id="history-note"></p>
-</article>
+    <article class="card observations">
+      <h2>Ce qui s'est passé récemment</h2>
+      <p class="sub" id="history-period">Analyse des dernières 24 heures…</p>
+      <ul class="event-list" id="history-events">
+        <li>
+          <span class="event-icon">⏳</span>
+          <div>Récupération de l'historique météo…</div>
+        </li>
+      </ul>
+      <p class="sub" id="history-note"></p>
+    </article>
 
-    
     <article class="card hourly">
       <h2>Prochaines heures</h2>
       <div class="hour-list" id="hourly"></div>
@@ -201,168 +436,157 @@
   </section>
 
   <div class="status" id="status" role="status" aria-live="polite"></div>
+
   <footer class="footer">
-    <span>Données météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Usage non commercial.</span>
-    <span>Emplacement approximatif : centre de la zone H2P · <a href="https://www.openstreetmap.org/?mlat=45.5435&mlon=-73.6339#map=14/45.5435/-73.6339" target="_blank" rel="noopener">Voir la carte</a></span>
+    <span>
+      Données météo :
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      · Observations :
+      <a href="https://api.weather.gc.ca/" target="_blank" rel="noopener">ECCC</a>
+      · Usage non commercial.
+    </span>
+    <span>
+      Emplacement approximatif : centre de la zone H2P ·
+      <a href="https://www.openstreetmap.org/?mlat=45.5435&mlon=-73.6339#map=14/45.5435/-73.6339" target="_blank" rel="noopener">Voir la carte</a>
+    </span>
   </footer>
 </main>
 
 <script>
-  // Centre approximatif du secteur postal H2P (Villeray Ouest), pas une adresse précise.
+  // Centre approximatif du secteur postal H2P (Villeray Ouest).
   let latitude = 45.5435;
   let longitude = -73.6339;
   let placeLabel = "H2P · Villeray Ouest";
 
   const $ = (id) => document.getElementById(id);
   const round = (n) => Number.isFinite(n) ? Math.round(n) : "—";
+
   const weather = {
-    0:["Ensoleillé","☀️"],1:["Plutôt ensoleillé","🌤️"],2:["Partiellement nuageux","⛅"],3:["Nuageux","☁️"],
-    45:["Brouillard","🌫️"],48:["Brouillard givrant","🌫️"],
-    51:["Bruine légère","🌦️"],53:["Bruine","🌦️"],55:["Bruine forte","🌧️"],
-    56:["Bruine verglaçante légère","🌧️"],57:["Bruine verglaçante forte","🌧️"],
-    61:["Pluie faible","🌦️"],63:["Pluie","🌧️"],65:["Forte pluie","🌧️"],
-    66:["Pluie verglaçante faible","🌧️"],67:["Forte pluie verglaçante","🌧️"],
-    71:["Neige faible","🌨️"],73:["Neige","🌨️"],75:["Forte neige","❄️"],77:["Grains de neige","🌨️"],
-    80:["Averses faibles","🌦️"],81:["Averses","🌧️"],82:["Fortes averses","🌧️"],
-    85:["Averses de neige","🌨️"],86:["Fortes averses de neige","❄️"],
-    95:["Orage","⛈️"],96:["Orage et grêle","⛈️"],99:["Orage et forte grêle","⛈️"]
+    0:["Ensoleillé","☀️"],
+    1:["Plutôt ensoleillé","🌤️"],
+    2:["Partiellement nuageux","⛅"],
+    3:["Nuageux","☁️"],
+    45:["Brouillard","🌫️"],
+    48:["Brouillard givrant","🌫️"],
+    51:["Bruine légère","🌦️"],
+    53:["Bruine","🌦️"],
+    55:["Bruine forte","🌧️"],
+    56:["Bruine verglaçante légère","🌧️"],
+    57:["Bruine verglaçante forte","🌧️"],
+    61:["Pluie faible","🌦️"],
+    63:["Pluie","🌧️"],
+    65:["Forte pluie","🌧️"],
+    66:["Pluie verglaçante faible","🌧️"],
+    67:["Forte pluie verglaçante","🌧️"],
+    71:["Neige faible","🌨️"],
+    73:["Neige","🌨️"],
+    75:["Forte neige","❄️"],
+    77:["Grains de neige","🌨️"],
+    80:["Averses faibles","🌦️"],
+    81:["Averses","🌧️"],
+    82:["Fortes averses","🌧️"],
+    85:["Averses de neige","🌨️"],
+    86:["Fortes averses de neige","❄️"],
+    95:["Orage","⛈️"],
+    96:["Orage et grêle","⛈️"],
+    99:["Orage et forte grêle","⛈️"]
   };
-function describe(code, isDay = 1) {
-  if (isDay === 0) {
-    const night = {
-      0: ["Ciel dégagé", "🌙"],
-      1: ["Généralement dégagé", "🌙"],
-      2: ["Partiellement nuageux", "☁️"],
-      3: ["Nuageux", "☁️"]
-    };
-    if (night[code]) return night[code];
+
+  function describe(code, isDay = 1) {
+    if (isDay === 0) {
+      const night = {
+        0:["Ciel dégagé","🌙"],
+        1:["Généralement dégagé","🌙"],
+        2:["Partiellement nuageux","☁️"],
+        3:["Nuageux","☁️"]
+      };
+      if (night[code]) return night[code];
+    }
+    return weather[code] || ["Conditions variables","🌡️"];
   }
-  return weather[code] || ["Conditions variables", "🌡️"];
-}
+
   function timeLabel(iso) {
-    return new Intl.DateTimeFormat("fr-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Toronto"}).format(new Date(iso));
+    return new Intl.DateTimeFormat("fr-CA", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "America/Toronto"
+    }).format(new Date(iso));
   }
+
   function dayLabel(iso) {
-    return new Intl.DateTimeFormat("fr-CA",{weekday:"short",day:"numeric",timeZone:"America/Toronto"}).format(new Date(iso));
+    return new Intl.DateTimeFormat("fr-CA", {
+      weekday: "short",
+      day: "numeric",
+      timeZone: "America/Toronto"
+    }).format(new Date(iso));
   }
-  function setStatus(message) { $("status").textContent = message; }
 
+  function setStatus(message) {
+    $("status").textContent = message;
+  }
 
-async function loadStationObservations() {
-  const fields = [
-    "date_tm-value",
-    "stn_nam-value",
-    "air_temp",
-    "rel_hum",
-    "dwpt_temp",
-    "avg_wnd_spd_10m_pst10mts",
-    "avg_wnd_dir_10m_pst10mts",
-    "stn_pres",
-    "pcpn_amt_pst1hr",
-    "snw_dpth"
-  ];
+  function numberValue(value) {
+    if (value == null || value === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
 
-const params = new URLSearchParams({
-  f: "json",
-  limit: "5",
-  sortby: "-date_tm-value",
-  url: "CWTA",
-  properties: fields.join(",")
-});
+  function formatNumber(value, decimals = 1) {
+    return value == null ? "—" : value.toFixed(decimals);
+  }
 
-  try {
-    const response = await fetch(
-      "https://api.weather.gc.ca/collections/swob-realtime/items?" + params
-    );
-
-    if (!response.ok) {
-      throw new Error("Erreur API (" + response.status + ")");
-    }
-
-    const data = await response.json();
-
-    if (!data.features || data.features.length === 0) {
-      throw new Error("Aucune observation disponible");
-    }
-
-    const obs = data.features[0].properties;
-
-    const value = (number, decimals = 1) =>
-      number == null || !Number.isFinite(Number(number))
-        ? "—"
-        : Number(number).toFixed(decimals);
-
-    function compass(degrees) {
-      if (degrees == null || !Number.isFinite(Number(degrees))) return "—";
-      const directions = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
-      return directions[Math.round(Number(degrees) / 45) % 8];
-    }
-
-    $("station-temp").textContent = value(obs.air_temp) + " °C";
-    $("station-humidity").textContent = value(obs.rel_hum, 0) + " %";
-    $("station-wind").textContent =
-      value(obs.avg_wnd_spd_10m_pst10mts) + " km/h";
-    $("station-direction").textContent =
-      compass(obs.avg_wnd_dir_10m_pst10mts) +
-      (obs.avg_wnd_dir_10m_pst10mts != null
-        ? " (" + value(obs.avg_wnd_dir_10m_pst10mts, 0) + "°)"
-        : "");
-    $("station-dew").textContent = value(obs.dwpt_temp) + " °C";
-    $("station-pressure").textContent = value(obs.stn_pres) + " hPa";
-    $("station-precip").textContent = value(obs.pcpn_amt_pst1hr) + " mm";
-    $("station-snow").textContent = value(obs.snw_dpth, 0) + " cm";
-
-    const observedAt = new Intl.DateTimeFormat("fr-CA", {
+  function formatDate(iso) {
+    return new Intl.DateTimeFormat("fr-CA", {
       dateStyle: "short",
       timeStyle: "short",
       timeZone: "America/Toronto"
-    }).format(new Date(obs["date_tm-value"]));
-
-    $("station-updated").textContent =
-      "Dernière observation : " + observedAt +
-      " · " + (obs["stn_nam-value"] || "Station McTavish");
-
-  } catch (error) {
-    $("station-updated").textContent =
-      "Observations indisponibles : " + error.message;
+    }).format(new Date(iso));
   }
-}
 
+  function addHistoryEvent(icon, title, description) {
+    const li = document.createElement("li");
 
-async function loadRecentEvents() {
-  const list = $("history-events");
-  const period = $("history-period");
-  const note = $("history-note");
+    const emoji = document.createElement("span");
+    emoji.className = "event-icon";
+    emoji.textContent = icon;
 
-  list.replaceChildren();
-  list.textContent = "Récupération de l'historique…";
-  note.textContent = "";
+    const content = document.createElement("div");
 
-  try {
-    const end = new Date();
-    const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
-    const middle = new Date((start.getTime() + end.getTime()) / 2);
+    const strong = document.createElement("strong");
+    strong.textContent = title;
 
+    const detail = document.createElement("span");
+    detail.textContent = description;
+
+    content.append(strong, detail);
+    li.append(emoji, content);
+    $("history-events").appendChild(li);
+  }
+
+  async function loadStationObservations() {
     const fields = [
       "date_tm-value",
-      "_is-minutely_obs-value",
-      "dataset",
+      "stn_nam-value",
       "air_temp",
+      "rel_hum",
+      "dwpt_temp",
       "avg_wnd_spd_10m_pst10mts",
+      "avg_wnd_dir_10m_pst10mts",
+      "stn_pres",
       "pcpn_amt_pst1hr",
       "snw_dpth"
     ];
 
-    async function fetchPeriod(from, to) {
-      const params = new URLSearchParams({
-        f: "json",
-        limit: "800",
-        url: "CWTA",
-        sortby: "date_tm-value",
-        datetime: from.toISOString() + "/" + to.toISOString(),
-        properties: fields.join(",")
-      });
+    const params = new URLSearchParams({
+      f: "json",
+      limit: "5",
+      sortby: "-date_tm-value",
+      url: "CWTA",
+      properties: fields.join(",")
+    });
 
+    try {
       const response = await fetch(
         "https://api.weather.gc.ca/collections/swob-realtime/items?" + params
       );
@@ -372,191 +596,255 @@ async function loadRecentEvents() {
       }
 
       const data = await response.json();
-      return data.features || [];
-    }
 
-    // Deux périodes de 12 heures pour limiter la taille des réponses.
-    const batches = await Promise.all([
-      fetchPeriod(start, middle),
-      fetchPeriod(middle, end)
-    ]);
-
-    let records = batches.flat().map(feature => feature.properties);
-
-    // On privilégie les bulletins minute SWOB 1.2.
-    const minuteRecords = records.filter(p =>
-      p["_is-minutely_obs-value"] === true ||
-      p["_is-minutely_obs-value"] === "true" ||
-      String(p.dataset || "").includes("1.2")
-    );
-
-    if (minuteRecords.length > 0) {
-      records = minuteRecords;
-    }
-
-    // Éliminer les éventuels doublons à la jonction des deux périodes.
-    const unique = new Map();
-    records.forEach(p => {
-      if (p["date_tm-value"]) {
-        unique.set(p["date_tm-value"], p);
+      if (!data.features || data.features.length === 0) {
+        throw new Error("Aucune observation disponible");
       }
+
+      const obs = data.features[0].properties;
+
+      const value = (number, decimals = 1) => {
+        const n = numberValue(number);
+        return n == null ? "—" : n.toFixed(decimals);
+      };
+
+      function compass(degrees) {
+        if (degrees == null || !Number.isFinite(Number(degrees))) return "—";
+        const directions = ["N","NE","E","SE","S","SO","O","NO"];
+        return directions[Math.round(Number(degrees) / 45) % 8];
+      }
+
+      $("station-temp").textContent = value(obs.air_temp) + " °C";
+      $("station-humidity").textContent = value(obs.rel_hum, 0) + " %";
+      $("station-wind").textContent =
+        value(obs.avg_wnd_spd_10m_pst10mts) + " km/h";
+
+      $("station-direction").textContent =
+        compass(obs.avg_wnd_dir_10m_pst10mts) +
+        (obs.avg_wnd_dir_10m_pst10mts != null
+          ? " (" + value(obs.avg_wnd_dir_10m_pst10mts, 0) + "°)"
+          : "");
+
+      $("station-dew").textContent = value(obs.dwpt_temp) + " °C";
+      $("station-pressure").textContent = value(obs.stn_pres) + " hPa";
+      $("station-precip").textContent = value(obs.pcpn_amt_pst1hr) + " mm";
+      $("station-snow").textContent = value(obs.snw_dpth, 0) + " cm";
+
+      $("station-updated").textContent =
+        "Dernière observation : " + formatDate(obs["date_tm-value"]) +
+        " · " + (obs["stn_nam-value"] || "Station McTavish");
+
+    } catch (error) {
+      $("station-updated").textContent =
+        "Observations indisponibles : " + error.message;
+    }
+  }
+
+  // Récupère les observations historiques des dernières 24 heures.
+  // Deux périodes de 12 h limitent la taille des réponses.
+  async function fetchHistoryPeriod(start, end) {
+    const fields = [
+      "date_tm-value",
+      "air_temp",
+      "pcpn_amt_pst1hr",
+      "snw_dpth"
+    ];
+
+    const params = new URLSearchParams({
+      f: "json",
+      limit: "1000",
+      sortby: "date_tm-value",
+      url: "CWTA",
+      datetime: start.toISOString() + "/" + end.toISOString(),
+      properties: fields.join(",")
     });
 
-    records = [...unique.values()].sort((a, b) =>
-      new Date(a["date_tm-value"]) - new Date(b["date_tm-value"])
+    const response = await fetch(
+      "https://api.weather.gc.ca/collections/swob-realtime/items?" + params
     );
 
-    if (records.length < 2) {
-      throw new Error("Pas assez d'observations pour établir un historique.");
+    if (!response.ok) {
+      throw new Error("Erreur API historique (" + response.status + ")");
     }
 
-    const number = value => {
-      if (value === null || value === undefined || value === "") return null;
-      const n = Number(value);
-      return Number.isFinite(n) ? n : null;
-    };
+    const data = await response.json();
+    return (data.features || []).map(feature => feature.properties);
+  }
 
-    const values = key => records
-      .map(p => number(p[key]))
-      .filter(v => v !== null);
-
-    const addEvent = message => {
-      const li = document.createElement("li");
-      li.textContent = message;
-      list.appendChild(li);
-    };
-
-    const temperatures = values("air_temp");
-    const winds = values("avg_wnd_spd_10m_pst10mts");
-    const precipitation = values("pcpn_amt_pst1hr");
-
-    const snowRecords = records
-      .filter(p => number(p.snw_dpth) !== null);
-
-    const format = n => n.toFixed(1).replace(".", ",");
-
-    let eventCount = 0;
-
-    // Température : minimum, maximum et variation.
-    if (temperatures.length > 0) {
-      const min = Math.min(...temperatures);
-      const max = Math.max(...temperatures);
-
-      addEvent(
-        "🌡️ Température : entre " + format(min) +
-        " °C et " + format(max) + " °C."
-      );
-      eventCount++;
-
-      const first = number(records.find(p =>
-        number(p.air_temp) !== null
-      )?.air_temp);
-
-      const last = number([...records].reverse().find(p =>
-        number(p.air_temp) !== null
-      )?.air_temp);
-
-      if (first !== null && last !== null && Math.abs(last - first) >= 3) {
-        addEvent(
-          (last > first ? "↗️" : "↘️") +
-          " La température a " +
-          (last > first ? "augmenté" : "diminué") +
-          " de " + format(Math.abs(last - first)) + " °C sur la période."
-        );
-        eventCount++;
-      }
-    }
-
-    // Précipitations : maximum horaire observé, sans additionner
-    // les valeurs successives qui portent sur des périodes qui se chevauchent.
-    if (precipitation.length > 0) {
-      const maxPrecip = Math.max(...precipitation);
-
-      if (maxPrecip >= 0.2) {
-        addEvent(
-          "🌧️ Précipitations : jusqu'à " +
-          format(maxPrecip) + " mm sur une heure."
-        );
-        eventCount++;
-      } else {
-        addEvent("🌧️ Aucune quantité notable de précipitations sur une heure n'a été mesurée.");
-        eventCount++;
-      }
-    }
-
-    // Neige au sol : comparer les premières et dernières mesures disponibles.
-    if (snowRecords.length >= 2) {
-      const firstSnow = number(snowRecords[0].snw_dpth);
-      const lastSnow = number(snowRecords[snowRecords.length - 1].snw_dpth);
-      const difference = lastSnow - firstSnow;
-
-      if (Math.abs(difference) >= 1) {
-        addEvent(
-          "❄️ La hauteur de neige au sol a " +
-          (difference > 0 ? "augmenté" : "diminué") +
-          " de " + format(Math.abs(difference)) +
-          " cm (de " + format(firstSnow) +
-          " à " + format(lastSnow) + " cm)."
-        );
-      } else {
-        addEvent(
-          "❄️ La hauteur de neige au sol est restée relativement stable, autour de " +
-          format(lastSnow) + " cm."
-        );
-      }
-      eventCount++;
-    }
-
-    // Vent : vitesse maximale observée.
-    if (winds.length > 0) {
-      const maxWind = Math.max(...winds);
-
-      addEvent(
-        "💨 Vent : vitesse maximale mesurée de " +
-        format(maxWind) + " km/h."
-      );
-      eventCount++;
-    }
-
-    if (eventCount === 0) {
-      addEvent("Aucune évolution significative détectée dans les mesures disponibles.");
-    }
-
-    const dateFormat = new Intl.DateTimeFormat("fr-CA", {
-      dateStyle: "short",
-      timeStyle: "short",
-      timeZone: "America/Toronto"
-    });
-
-    period.textContent =
-      "Du " + dateFormat.format(start) +
-      " au " + dateFormat.format(end) +
-      " · Station McTavish";
-
-    note.textContent =
-      records.length + " observations exploitées. " +
-      "Les mesures manquantes ne sont pas interprétées comme des valeurs nulles.";
-
-  } catch (error) {
+  async function loadRecentEvents() {
+    const list = $("history-events");
     list.replaceChildren();
-    addHistoryError(error.message);
+
+    $("history-period").textContent =
+      "Analyse des observations de la station McTavish…";
+    $("history-note").textContent = "";
+
+    try {
+      const end = new Date();
+      const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+      const middle = new Date(start.getTime() + 12 * 60 * 60 * 1000);
+
+      const [firstHalf, secondHalf] = await Promise.all([
+        fetchHistoryPeriod(start, middle),
+        fetchHistoryPeriod(middle, end)
+      ]);
+
+      // Regroupe et déduplique les observations par date.
+      const unique = new Map();
+
+      [...firstHalf, ...secondHalf].forEach(record => {
+        const date = record["date_tm-value"];
+        if (date) unique.set(date, record);
+      });
+
+      const records = [...unique.values()]
+        .sort((a, b) =>
+          new Date(a["date_tm-value"]) - new Date(b["date_tm-value"])
+        );
+
+      if (records.length === 0) {
+        throw new Error("Aucune observation historique disponible.");
+      }
+
+      const temperatures = records
+        .map(r => numberValue(r.air_temp))
+        .filter(v => v != null);
+
+      const precipitation = records
+        .map(r => numberValue(r.pcpn_amt_pst1hr))
+        .filter(v => v != null);
+
+      const snow = records
+        .map(r => numberValue(r.snw_dpth))
+        .filter(v => v != null);
+
+      const firstRecord = records[0];
+      const lastRecord = records[records.length - 1];
+
+      $("history-period").textContent =
+        "Période : " + formatDate(firstRecord["date_tm-value"]) +
+        " à " + formatDate(lastRecord["date_tm-value"]);
+
+      if (temperatures.length > 0) {
+        const minTemp = Math.min(...temperatures);
+        const maxTemp = Math.max(...temperatures);
+        const firstTemp = numberValue(firstRecord.air_temp);
+        const lastTemp = numberValue(lastRecord.air_temp);
+
+        addHistoryEvent(
+          "🌡️",
+          "Températures observées",
+          "Minimum : " + formatNumber(minTemp) +
+          " °C · Maximum : " + formatNumber(maxTemp) + " °C."
+        );
+
+        if (firstTemp != null && lastTemp != null) {
+          const change = lastTemp - firstTemp;
+          const direction = change > 0.4
+            ? "en hausse"
+            : change < -0.4
+              ? "en baisse"
+              : "relativement stable";
+
+          addHistoryEvent(
+            "↕️",
+            "Évolution de la température",
+            "Elle est passée de " + formatNumber(firstTemp) +
+            " °C à " + formatNumber(lastTemp) +
+            " °C : " + direction + "."
+          );
+        }
+      } else {
+        addHistoryEvent(
+          "🌡️",
+          "Température",
+          "Les températures ne sont pas disponibles pour cette période."
+        );
+      }
+
+      if (precipitation.length > 0) {
+        const maxPrecip = Math.max(...precipitation);
+
+        if (maxPrecip >= 0.2) {
+          addHistoryEvent(
+            "💧",
+            "Précipitations mesurées",
+            "La plus grande quantité relevée sur une période d'une heure est de " +
+            formatNumber(maxPrecip) + " mm."
+          );
+        } else {
+          addHistoryEvent(
+            "🌤️",
+            "Précipitations",
+            "Les mesures disponibles indiquent moins de 0,2 mm sur une heure."
+          );
+        }
+      } else {
+        addHistoryEvent(
+          "💧",
+          "Précipitations",
+          "Aucune mesure exploitable disponible pour cette période."
+        );
+      }
+
+      if (snow.length > 0) {
+        const firstSnow = numberValue(firstRecord.snw_dpth);
+        const lastSnow = numberValue(lastRecord.snw_dpth);
+
+        const minSnow = Math.min(...snow);
+        const maxSnow = Math.max(...snow);
+
+        let description =
+          "Épaisseur observée : entre " +
+          formatNumber(minSnow, 0) + " et " +
+          formatNumber(maxSnow, 0) + " cm.";
+
+        if (firstSnow != null && lastSnow != null && firstSnow !== lastSnow) {
+          description += " Variation entre les premières et dernières mesures : " +
+            formatNumber(lastSnow - firstSnow, 0) + " cm.";
+        }
+
+        addHistoryEvent("❄️", "Neige au sol", description);
+      } else {
+        addHistoryEvent(
+          "❄️",
+          "Neige au sol",
+          "Aucune mesure exploitable disponible pour cette période."
+        );
+      }
+
+      $("history-note").textContent =
+        records.length + " observations utilisées. " +
+        "Les résultats décrivent les mesures disponibles à McTavish, " +
+        "et non nécessairement les conditions exactes à H2P.";
+
+    } catch (error) {
+      list.replaceChildren();
+      addHistoryEvent(
+        "⚠️",
+        "Historique indisponible",
+        error.message
+      );
+
+      $("history-period").textContent =
+        "Impossible de récupérer les observations récentes.";
+
+      $("history-note").textContent =
+        "Les autres données météo continuent de fonctionner normalement.";
+    }
   }
 
-  function addHistoryError(message) {
-    const li = document.createElement("li");
-    li.textContent = "Historique indisponible : " + message;
-    list.appendChild(li);
-  }
-}
-
-  
   async function loadWeather() {
     $("refresh").disabled = true;
+
     loadStationObservations();
     loadRecentEvents();
+
     setStatus("Récupération des prévisions…");
+
     const params = new URLSearchParams({
-      latitude, longitude,
+      latitude,
+      longitude,
       current: "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,surface_pressure",
       hourly: "temperature_2m,precipitation_probability,precipitation,weather_code,is_day,wind_speed_10m",
       daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset",
@@ -565,50 +853,100 @@ async function loadRecentEvents() {
       temperature_unit: "celsius",
       wind_speed_unit: "kmh"
     });
+
     try {
-      const response = await fetch("https://api.open-meteo.com/v1/forecast?" + params.toString());
-      if (!response.ok) throw new Error("Réponse météo indisponible (" + response.status + ")");
+      const response = await fetch(
+        "https://api.open-meteo.com/v1/forecast?" + params.toString()
+      );
+
+      if (!response.ok) {
+        throw new Error("Réponse météo indisponible (" + response.status + ")");
+      }
+
       const data = await response.json();
-      const c = data.current, h = data.hourly, d = data.daily;
+      const c = data.current;
+      const h = data.hourly;
+      const d = data.daily;
+
       const [desc, icon] = describe(c.weather_code, c.is_day);
+
       $("temperature").textContent = round(c.temperature_2m) + "°";
       $("description").textContent = desc;
       $("current-icon").textContent = icon;
       $("feels").textContent = "Ressenti " + round(c.apparent_temperature) + " °C";
       $("current-date").textContent = "Maintenant · " + placeLabel;
+
       $("wind").textContent = round(c.wind_speed_10m) + " km/h";
       $("gust").textContent = round(c.wind_gusts_10m) + " km/h";
       $("humidity").textContent = round(c.relative_humidity_2m) + " %";
       $("dew").textContent = round(c.dew_point_2m) + " °C";
-      $("precip").textContent = (Number(c.precipitation)||0).toFixed(1) + " mm";
+      $("precip").textContent = (Number(c.precipitation) || 0).toFixed(1) + " mm";
       $("pressure").textContent = round(c.surface_pressure) + " hPa";
-      $("today-range").textContent = "Aujourd'hui : " + round(d.temperature_2m_min[0]) + "° / " + round(d.temperature_2m_max[0]) + "° · précipitations " + round(d.precipitation_probability_max[0]) + " % max";
+
+      $("today-range").textContent =
+        "Aujourd'hui : " +
+        round(d.temperature_2m_min[0]) + "° / " +
+        round(d.temperature_2m_max[0]) + "° · précipitations " +
+        round(d.precipitation_probability_max[0]) + " % max";
 
       const now = new Date(c.time).getTime();
       const start = h.time.findIndex(t => new Date(t).getTime() >= now);
-      $("hourly").innerHTML = h.time.slice(Math.max(0,start), Math.max(0,start)+12).map((t,i) => {
-        const ix = Math.max(0,start)+i, [label, ico] = describe(h.weather_code[ix], h.is_day[ix]);
-        return `<div class="hour"><small>${timeLabel(t)}</small><div class="ico">${ico}</div><strong>${round(h.temperature_2m[ix])}°</strong><small>${round(h.precipitation_probability[ix])}% pluie</small></div>`;
-      }).join("");
+      const firstHour = Math.max(0, start);
 
-      $("daily").innerHTML = d.time.map((t,i) => {
+      $("hourly").innerHTML = h.time
+        .slice(firstHour, firstHour + 12)
+        .map((t, i) => {
+          const ix = firstHour + i;
+          const [label, ico] = describe(h.weather_code[ix], h.is_day[ix]);
+
+          return `<div class="hour">
+            <small>${timeLabel(t)}</small>
+            <div class="ico">${ico}</div>
+            <strong>${round(h.temperature_2m[ix])}°</strong>
+            <small>${round(h.precipitation_probability[ix])}% pluie</small>
+          </div>`;
+        }).join("");
+
+      $("daily").innerHTML = d.time.map((t, i) => {
         const [label, ico] = describe(d.weather_code[i]);
-        return `<div class="day"><small>${dayLabel(t)}</small><div class="ico">${ico}</div><div class="range">${round(d.temperature_2m_max[i])}° / ${round(d.temperature_2m_min[i])}°</div><small>${round(d.precipitation_probability_max[i])}% précip.</small></div>`;
+
+        return `<div class="day">
+          <small>${dayLabel(t)}</small>
+          <div class="ico">${ico}</div>
+          <div class="range">
+            ${round(d.temperature_2m_max[i])}° / ${round(d.temperature_2m_min[i])}°
+          </div>
+          <small>${round(d.precipitation_probability_max[i])}% précip.</small>
+        </div>`;
       }).join("");
 
-      $("updated").textContent = "Mis à jour à " + timeLabel(new Date().toISOString()) + " · " + placeLabel;
+      $("updated").textContent =
+        "Mis à jour à " + timeLabel(new Date().toISOString()) +
+        " · " + placeLabel;
+
       setStatus("Données chargées. Actualisation automatique toutes les 15 minutes.");
+
     } catch (error) {
-      setStatus("Impossible de charger la météo : " + error.message + ". Vérifie la connexion puis réessaie.");
+      setStatus(
+        "Impossible de charger la météo : " +
+        error.message +
+        ". Vérifie la connexion puis réessaie."
+      );
     } finally {
       $("refresh").disabled = false;
     }
   }
 
   $("refresh").addEventListener("click", loadWeather);
+
   $("locate").addEventListener("click", () => {
-    if (!navigator.geolocation) { setStatus("La géolocalisation n'est pas prise en charge par ce navigateur."); return; }
+    if (!navigator.geolocation) {
+      setStatus("La géolocalisation n'est pas prise en charge par ce navigateur.");
+      return;
+    }
+
     setStatus("Demande de position…");
+
     navigator.geolocation.getCurrentPosition(
       (position) => {
         latitude = position.coords.latitude;
@@ -616,8 +954,14 @@ async function loadRecentEvents() {
         placeLabel = "Position actuelle";
         loadWeather();
       },
-      () => setStatus("Position non disponible ou autorisation refusée. L'emplacement H2P est conservé."),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      () => setStatus(
+        "Position non disponible ou autorisation refusée. L'emplacement H2P est conservé."
+      ),
+      {
+        enableHighAccuracy: false,
+        timeout: 10000,
+        maximumAge: 300000
+      }
     );
   });
 
