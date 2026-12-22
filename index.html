@@ -144,7 +144,18 @@
     85:["Averses de neige","🌨️"],86:["Fortes averses de neige","❄️"],
     95:["Orage","⛈️"],96:["Orage et grêle","⛈️"],99:["Orage et forte grêle","⛈️"]
   };
-  function describe(code) { return weather[code] || ["Conditions variables","🌡️"]; }
+function describe(code, isDay = 1) {
+  if (isDay === 0) {
+    const night = {
+      0: ["Ciel dégagé", "🌙"],
+      1: ["Généralement dégagé", "🌙"],
+      2: ["Partiellement nuageux", "☁️"],
+      3: ["Nuageux", "☁️"]
+    };
+    if (night[code]) return night[code];
+  }
+  return weather[code] || ["Conditions variables", "🌡️"];
+}
   function timeLabel(iso) {
     return new Intl.DateTimeFormat("fr-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Toronto"}).format(new Date(iso));
   }
@@ -171,7 +182,7 @@
       if (!response.ok) throw new Error("Réponse météo indisponible (" + response.status + ")");
       const data = await response.json();
       const c = data.current, h = data.hourly, d = data.daily;
-      const [desc, icon] = describe(c.weather_code);
+      const [desc, icon] = describe(c.weather_code; c.is_day);
       $("temperature").textContent = round(c.temperature_2m) + "°";
       $("description").textContent = desc;
       $("current-icon").textContent = icon;
