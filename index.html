@@ -4,20 +4,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2b">
+  <meta name="theme-color" content="#0b1424">
   <title>Météo — H2P, Montréal</title>
+
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1220;
-      --panel: #131f31;
-      --panel2: #1a2940;
-      --text: #edf4ff;
-      --muted: #a8b7cc;
-      --line: #2a3a52;
-      --accent: #79c8f2;
-      --accent2: #a7dfd2;
-      --warning: #f2c879;
+      --bg: #0b1424;
+      --panel: #142238;
+      --panel-light: #192b43;
+      --text: #f1f6fc;
+      --muted: #9aacc2;
+      --line: rgba(180, 205, 235, .12);
+      --accent: #83c9ed;
+      --accent-soft: rgba(131, 201, 237, .12);
+      --mint: #9ed9cb;
+      --gold: #e9c78b;
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; }
@@ -26,281 +29,442 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(ellipse at 80% 0%, #1b3550 0, transparent 42%),
+        radial-gradient(ellipse at 75% -10%, #254765 0, transparent 38%),
+        radial-gradient(ellipse at 0% 55%, #14243a 0, transparent 40%),
         var(--bg);
       color: var(--text);
-      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     main {
-      width: min(1120px, 100%);
+      width: min(1180px, 100%);
       margin: auto;
-      padding: 24px;
+      padding: 30px 26px 24px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 22px;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 26px;
     }
 
     h1 {
-      font-size: clamp(1.5rem, 4vw, 2.25rem);
-      margin: 0;
-      letter-spacing: -.04em;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.1;
+      margin: 10px 0 5px;
+      letter-spacing: -.055em;
+      font-weight: 680;
     }
 
     h2 {
       font-size: 1rem;
-      margin: 0 0 16px;
-      color: var(--muted);
+      margin: 0;
       font-weight: 650;
+      letter-spacing: -.015em;
     }
 
     p { margin: .25rem 0; }
 
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .69rem;
+      font-weight: 750;
+    }
+
     .sub {
       color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--line);
-      background: #122238;
-      padding: 7px 11px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent2);
-      border-radius: 50%;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, rgba(25,41,63,.97), rgba(17,29,46,.97));
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 12px 35px #0002;
-    }
-
-    .hero {
-      grid-column: span 7;
-      min-height: 245px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .details { grid-column: span 5; }
-
-    .observations, .hourly, .week {
-      grid-column: span 12;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .temp {
-      font-size: clamp(3.6rem, 9vw, 6rem);
-      line-height: 1;
-      font-weight: 650;
-      letter-spacing: -.075em;
-      margin: 10px 0;
-    }
-
-    .weather-icon {
-      font-size: 4.5rem;
-      filter: drop-shadow(0 8px 16px #0004);
-    }
-
-    .summary {
-      font-size: 1.1rem;
-      font-weight: 600;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .metric {
-      background: rgba(255,255,255,.035);
-      border: 1px solid #ffffff0b;
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .metric-label {
-      color: var(--muted);
-      font-size: .78rem;
-    }
-
-    .metric-value {
-      font-size: 1.25rem;
-      font-weight: 650;
-      margin-top: 3px;
-    }
-
-    .station-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .event-list {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0;
-      display: grid;
-      gap: 10px;
-    }
-
-    .event-list li {
-      background: rgba(255,255,255,.035);
-      border: 1px solid #ffffff0b;
-      border-radius: 12px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .event-icon {
-      font-size: 1.4rem;
-      line-height: 1.3;
-    }
-
-    .event-list strong {
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .hour-list {
-      display: grid;
-      grid-template-columns: repeat(8,minmax(82px,1fr));
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .hour {
-      text-align: center;
-      padding: 12px 7px;
-      background: #ffffff08;
-      border-radius: 12px;
-    }
-
-    .hour .ico {
-      font-size: 1.45rem;
-      margin: 8px 0;
-    }
-
-    .hour strong {
-      display: block;
-      font-size: 1rem;
-    }
-
-    .hour small { color: var(--muted); }
-
-    .days {
-      display: grid;
-      grid-template-columns: repeat(7,minmax(90px,1fr));
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .day {
-      text-align: center;
-      padding: 12px 8px;
-      border-radius: 12px;
-      background: #ffffff08;
-    }
-
-    .day .ico {
-      font-size: 1.5rem;
-      margin: 7px 0;
-    }
-
-    .day .range { font-weight: 650; }
-
-    .day small {
-      color: var(--muted);
-      display: block;
+      font-size: .84rem;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     button {
       color: var(--text);
-      background: #203650;
-      border: 1px solid #39516f;
-      border-radius: 10px;
-      padding: 9px 12px;
+      background: rgba(131, 201, 237, .09);
+      border: 1px solid rgba(131, 201, 237, .22);
+      border-radius: 12px;
+      padding: 10px 14px;
       font: inherit;
-      font-size: .85rem;
+      font-size: .83rem;
       cursor: pointer;
+      transition: background .2s, transform .2s;
     }
 
-    button:hover { background: #294766; }
+    button:hover {
+      background: rgba(131, 201, 237, .17);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+      transform: none;
+    }
 
     button:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline-offset: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-width: 0;
+      background: linear-gradient(145deg,
+        rgba(25, 42, 65, .96),
+        rgba(17, 30, 48, .97));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 21px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .13);
+    }
+
+    .hero {
+      grid-column: span 7;
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse at 85% 25%, rgba(105, 177, 215, .2), transparent 48%),
+        linear-gradient(130deg, #1b3551, #15243a 75%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid rgba(190, 225, 245, .07);
+      right: -95px;
+      bottom: -145px;
+      box-shadow: 0 0 0 28px rgba(190, 225, 245, .025),
+                  0 0 0 58px rgba(190, 225, 245, .02);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .temp {
+      font-size: clamp(5rem, 11vw, 7.4rem);
+      line-height: .98;
+      font-weight: 650;
+      letter-spacing: -.09em;
+      margin: 16px 0 10px -5px;
+    }
+
+    .weather-icon {
+      font-size: clamp(4.5rem, 9vw, 6.5rem);
+      padding: 10px;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .25));
+    }
+
+    .summary {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-bottom .sub {
+      color: #b9cce0;
+    }
+
+    .details {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .heading-note {
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-width: 0;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .metric-value {
+      font-size: 1.24rem;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .observations {
+      grid-column: span 12;
+    }
+
+    .station-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--mint);
+      background: rgba(158, 217, 203, .08);
+      border: 1px solid rgba(158, 217, 203, .16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .73rem;
+      white-space: nowrap;
+    }
+
+    .source-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .station-metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .history-card {
+      grid-column: span 12;
+      background:
+        linear-gradient(120deg, rgba(30, 48, 69, .97), rgba(18, 31, 49, .97));
+    }
+
+    .event-list {
+      list-style: none;
+      padding: 0;
+      margin: 17px 0 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .event-list li {
+      min-width: 0;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .event-icon {
+      font-size: 1.35rem;
+      line-height: 1.4;
+      flex: 0 0 auto;
+    }
+
+    .event-list strong {
+      display: block;
+      font-size: .87rem;
+      margin-bottom: 3px;
+    }
+
+    .event-list li div span {
+      color: var(--muted);
+      font-size: .81rem;
+      line-height: 1.45;
+    }
+
+    .hourly, .week {
+      grid-column: span 12;
+    }
+
+    .hour-list {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(76px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: thin;
+      scrollbar-color: #405a76 transparent;
+    }
+
+    .hour {
+      text-align: center;
+      padding: 13px 7px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.045);
+      border-radius: 14px;
+      transition: background .2s;
+    }
+
+    .hour:hover, .day:hover {
+      background: rgba(131, 201, 237, .09);
+    }
+
+    .hour .ico {
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    .hour strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+
+    .hour small {
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .hour .rain {
+      display: block;
+      margin-top: 5px;
+      color: var(--accent);
+      font-size: .7rem;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(90px, 1fr));
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: thin;
+      scrollbar-color: #405a76 transparent;
+    }
+
+    .day {
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.045);
+      transition: background .2s;
+    }
+
+    .day .ico {
+      font-size: 1.65rem;
+      margin: 10px 0;
+    }
+
+    .day .range {
+      font-weight: 650;
+      font-size: .94rem;
+      white-space: nowrap;
+    }
+
+    .day small {
+      color: var(--muted);
+      display: block;
+      font-size: .73rem;
     }
 
     .status {
-      margin-top: 14px;
+      margin-top: 17px;
       color: var(--muted);
-      font-size: .82rem;
+      font-size: .78rem;
       min-height: 1.3em;
     }
 
     .footer {
-      margin-top: 18px;
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 8px 20px;
       color: var(--muted);
-      font-size: .78rem;
+      font-size: .73rem;
     }
 
-    a { color: var(--accent); }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-    @media(max-width:760px) {
-      main { padding: 16px; }
-      header { flex-direction: column; }
-      .hero, .details { grid-column: span 12; }
-      .hour-list { grid-template-columns: repeat(8,82px); }
-      .days { grid-template-columns: repeat(7,90px); }
+    a:hover { text-decoration: underline; }
+
+    @media(max-width: 850px) {
+      main { padding: 22px 18px; }
+      .hero { grid-column: span 12; }
+      .details { grid-column: span 12; }
+      .station-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media(max-width: 560px) {
+      main { padding: 18px 13px; }
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .toolbar { width: 100%; }
+      .toolbar button { flex: 1; }
+      .card { padding: 17px; border-radius: 17px; }
+      .hero { min-height: 260px; }
+      .temp { font-size: 5.4rem; }
+      .weather-icon { font-size: 4rem; }
+      .metrics { gap: 8px; }
+      .metric { padding: 11px; }
+      .metric-value { font-size: 1.1rem; }
+      .event-list { grid-template-columns: 1fr; }
+      .station-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -309,8 +473,8 @@
 <main>
   <header>
     <div>
-      <div class="pill"><span class="dot"></span> TABLEAU MÉTÉO PERSONNEL</div>
-      <h1 style="margin-top:12px">Météo à H2P</h1>
+      <div class="eyebrow">Station météo personnelle</div>
+      <h1>Météo à H2P</h1>
       <p class="sub">Villeray Ouest · Montréal, Québec</p>
       <p class="sub" id="updated">Chargement des données…</p>
     </div>
@@ -325,18 +489,26 @@
     <article class="card hero">
       <div class="hero-top">
         <div>
-          <div class="sub" id="current-date">Conditions actuelles</div>
+          <div class="eyebrow" id="current-date">Conditions actuelles</div>
           <div class="temp" id="temperature">—°</div>
           <div class="summary" id="description">Chargement…</div>
           <p class="sub" id="feels">Ressenti —</p>
         </div>
         <div class="weather-icon" id="current-icon" aria-hidden="true">🌤️</div>
       </div>
-      <div class="sub" id="today-range">Aujourd'hui : — / —</div>
+
+      <div class="hero-bottom">
+        <span class="sub" id="today-range">Aujourd'hui : — / —</span>
+        <span class="sub">Prévisions · Open-Meteo</span>
+      </div>
     </article>
 
     <article class="card details">
-      <h2>Conditions</h2>
+      <div class="card-heading">
+        <h2>Conditions météo</h2>
+        <span class="heading-note">Estimation locale</span>
+      </div>
+
       <div class="metrics">
         <div class="metric">
           <div class="metric-label">Vent</div>
@@ -368,13 +540,14 @@
     <article class="card observations">
       <div class="station-heading">
         <div>
+          <div class="eyebrow">Mesures officielles</div>
           <h2>Observations réelles · Station McTavish</h2>
           <p class="sub">Environnement et Changement climatique Canada</p>
         </div>
-        <span class="pill"><span class="dot"></span> Station météo</span>
+        <span class="source-tag"><span class="source-dot"></span> Station météo</span>
       </div>
 
-      <div class="metrics">
+      <div class="metrics station-metrics">
         <div class="metric">
           <div class="metric-label">Température</div>
           <div class="metric-value" id="station-temp">—</div>
@@ -412,9 +585,16 @@
       <p class="sub" id="station-updated">En attente des observations…</p>
     </article>
 
-    <article class="card observations">
-      <h2>Ce qui s'est passé récemment</h2>
-      <p class="sub" id="history-period">Analyse des dernières 24 heures…</p>
+    <article class="card history-card">
+      <div class="card-heading">
+        <div>
+          <div class="eyebrow">Rétrospective</div>
+          <h2>Ce qui s'est passé récemment</h2>
+          <p class="sub" id="history-period">Analyse des dernières 24 heures…</p>
+        </div>
+        <span class="heading-note">Dernières 24 h</span>
+      </div>
+
       <ul class="event-list" id="history-events">
         <li>
           <span class="event-icon">⏳</span>
@@ -425,12 +605,18 @@
     </article>
 
     <article class="card hourly">
-      <h2>Prochaines heures</h2>
+      <div class="card-heading">
+        <h2>Prochaines heures</h2>
+        <span class="heading-note">Prévisions horaires</span>
+      </div>
       <div class="hour-list" id="hourly"></div>
     </article>
 
     <article class="card week">
-      <h2>Prévisions sur 7 jours</h2>
+      <div class="card-heading">
+        <h2>Les prochains jours</h2>
+        <span class="heading-note">Prévisions sur 7 jours</span>
+      </div>
       <div class="days" id="daily"></div>
     </article>
   </section>
@@ -439,7 +625,7 @@
 
   <footer class="footer">
     <span>
-      Données météo :
+      Prévisions :
       <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
       · Observations :
       <a href="https://api.weather.gc.ca/" target="_blank" rel="noopener">ECCC</a>
@@ -903,7 +1089,7 @@
             <small>${timeLabel(t)}</small>
             <div class="ico">${ico}</div>
             <strong>${round(h.temperature_2m[ix])}°</strong>
-            <small>${round(h.precipitation_probability[ix])}% pluie</small>
+            <span class="rain">${round(h.precipitation_probability[ix])}% précip.</span>
           </div>`;
         }).join("");
 
