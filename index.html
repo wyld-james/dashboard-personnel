@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <title>Météo — H2P, Montréal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220; --panel: #131f31; --panel2: #1a2940;
+      --text: #edf4ff; --muted: #a8b7cc; --line: #2a3a52;
+      --accent: #79c8f2; --accent2: #a7dfd2; --warning: #f2c879;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background:
+      radial-gradient(ellipse at 80% 0%, #1b3550 0, transparent 42%), var(--bg);
+      color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: min(1120px, 100%); margin: auto; padding: 24px; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin:0; letter-spacing:-.04em; }
+    h2 { font-size:1rem; margin:0 0 16px; color:var(--muted); font-weight:650; }
+    p { margin:.25rem 0; }
+    .sub { color:var(--muted); font-size:.9rem; }
+    .pill { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:#122238; padding:7px 11px; border-radius:999px; color:var(--muted); font-size:.8rem; }
+    .dot { width:7px; height:7px; background:var(--accent2); border-radius:50%; }
+    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; }
+    .card { background:linear-gradient(145deg, rgba(25,41,63,.97), rgba(17,29,46,.97)); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 12px 35px #0002; }
+    .hero { grid-column:span 7; min-height:245px; display:flex; flex-direction:column; justify-content:space-between; }
+    .details { grid-column:span 5; }
+    .hourly, .week { grid-column:span 12; }
+    .hero-top { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .temp { font-size:clamp(3.6rem, 9vw, 6rem); line-height:1; font-weight:650; letter-spacing:-.075em; margin:10px 0; }
+    .weather-icon { font-size:4.5rem; filter:drop-shadow(0 8px 16px #0004); }
+    .summary { font-size:1.1rem; font-weight:600; }
+    .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .metric { background:rgba(255,255,255,.035); border:1px solid #ffffff0b; border-radius:12px; padding:12px; }
+    .metric-label { color:var(--muted); font-size:.78rem; }
+    .metric-value { font-size:1.25rem; font-weight:650; margin-top:3px; }
+    .hour-list { display:grid; grid-template-columns:repeat(8,minmax(82px,1fr)); gap:8px; overflow-x:auto; padding-bottom:4px; }
+    .hour { text-align:center; padding:12px 7px; background:#ffffff08; border-radius:12px; }
+    .hour .ico { font-size:1.45rem; margin:8px 0; }
+    .hour strong { display:block; font-size:1rem; }
+    .hour small { color:var(--muted); }
+    .days { display:grid; grid-template-columns:repeat(7,minmax(90px,1fr)); gap:8px; overflow-x:auto; }
+    .day { text-align:center; padding:12px 8px; border-radius:12px; background:#ffffff08; }
+    .day .ico { font-size:1.5rem; margin:7px 0; }
+    .day .range { font-weight:650; }
+    .day small { color:var(--muted); display:block; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    button { color:var(--text); background:#203650; border:1px solid #39516f; border-radius:10px; padding:9px 12px; font:inherit; font-size:.85rem; cursor:pointer; }
+    button:hover { background:#294766; }
+    button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .status { margin-top:14px; color:var(--muted); font-size:.82rem; min-height:1.3em; }
+    .footer { margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.78rem; }
+    a { color:var(--accent); }
+    @media(max-width:760px) {
+      main { padding:16px; }
+      header { flex-direction:column; }
+      .hero,.details { grid-column:span 12; }
+      .hour-list { grid-template-columns:repeat(8,82px); }
+      .days { grid-template-columns:repeat(7,90px); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="pill"><span class="dot"></span> TABLEAU MÉTÉO PERSONNEL</div>
+      <h1 style="margin-top:12px">Météo à H2P</h1>
+      <p class="sub">Villeray Ouest · Montréal, Québec</p>
+      <p class="sub" id="updated">Chargement des données…</p>
+    </div>
+    <div class="toolbar">
+      <button id="refresh">↻ Actualiser</button>
+      <button id="locate">◎ Utiliser ma position</button>
+    </div>
+  </header>
+
+  <section class="grid">
+    <article class="card hero">
+      <div class="hero-top">
+        <div>
+          <div class="sub" id="current-date">Conditions actuelles</div>
+          <div class="temp" id="temperature">—°</div>
+          <div class="summary" id="description">Chargement…</div>
+          <p class="sub" id="feels">Ressenti —</p>
+        </div>
+        <div class="weather-icon" id="current-icon" aria-hidden="true">🌤️</div>
+      </div>
+      <div class="sub" id="today-range">Aujourd'hui : — / —</div>
+    </article>
+
+    <article class="card details">
+      <h2>Conditions</h2>
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Vent</div><div class="metric-value" id="wind">—</div></div>
+        <div class="metric"><div class="metric-label">Rafales</div><div class="metric-value" id="gust">—</div></div>
+        <div class="metric"><div class="metric-label">Humidité</div><div class="metric-value" id="humidity">—</div></div>
+        <div class="metric"><div class="metric-label">Point de rosée</div><div class="metric-value" id="dew">—</div></div>
+        <div class="metric"><div class="metric-label">Précipitations (heure)</div><div class="metric-value" id="precip">—</div></div>
+        <div class="metric"><div class="metric-label">Pression</div><div class="metric-value" id="pressure">—</div></div>
+      </div>
+    </article>
+
+    <article class="card hourly">
+      <h2>Prochaines heures</h2>
+      <div class="hour-list" id="hourly"></div>
+    </article>
+
+    <article class="card week">
+      <h2>Prévisions sur 7 jours</h2>
+      <div class="days" id="daily"></div>
+    </article>
+  </section>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <footer class="footer">
+    <span>Données météo : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Usage non commercial.</span>
+    <span>Emplacement approximatif : centre de la zone H2P · <a href="https://www.openstreetmap.org/?mlat=45.5435&mlon=-73.6339#map=14/45.5435/-73.6339" target="_blank" rel="noopener">Voir la carte</a></span>
+  </footer>
+</main>
+
+<script>
+  // Centre approximatif du secteur postal H2P (Villeray Ouest), pas une adresse précise.
+  let latitude = 45.5435;
+  let longitude = -73.6339;
+  let placeLabel = "H2P · Villeray Ouest";
+
+  const $ = (id) => document.getElementById(id);
+  const round = (n) => Number.isFinite(n) ? Math.round(n) : "—";
+  const weather = {
+    0:["Ensoleillé","☀️"],1:["Plutôt ensoleillé","🌤️"],2:["Partiellement nuageux","⛅"],3:["Nuageux","☁️"],
+    45:["Brouillard","🌫️"],48:["Brouillard givrant","🌫️"],
+    51:["Bruine légère","🌦️"],53:["Bruine","🌦️"],55:["Bruine forte","🌧️"],
+    56:["Bruine verglaçante légère","🌧️"],57:["Bruine verglaçante forte","🌧️"],
+    61:["Pluie faible","🌦️"],63:["Pluie","🌧️"],65:["Forte pluie","🌧️"],
+    66:["Pluie verglaçante faible","🌧️"],67:["Forte pluie verglaçante","🌧️"],
+    71:["Neige faible","🌨️"],73:["Neige","🌨️"],75:["Forte neige","❄️"],77:["Grains de neige","🌨️"],
+    80:["Averses faibles","🌦️"],81:["Averses","🌧️"],82:["Fortes averses","🌧️"],
+    85:["Averses de neige","🌨️"],86:["Fortes averses de neige","❄️"],
+    95:["Orage","⛈️"],96:["Orage et grêle","⛈️"],99:["Orage et forte grêle","⛈️"]
+  };
+  function describe(code) { return weather[code] || ["Conditions variables","🌡️"]; }
+  function timeLabel(iso) {
+    return new Intl.DateTimeFormat("fr-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Toronto"}).format(new Date(iso));
+  }
+  function dayLabel(iso) {
+    return new Intl.DateTimeFormat("fr-CA",{weekday:"short",day:"numeric",timeZone:"America/Toronto"}).format(new Date(iso));
+  }
+  function setStatus(message) { $("status").textContent = message; }
+
+  async function loadWeather() {
+    $("refresh").disabled = true;
+    setStatus("Récupération des prévisions…");
+    const params = new URLSearchParams({
+      latitude, longitude,
+      current: "temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,is_day,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,surface_pressure",
+      hourly: "temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset",
+      forecast_days: "7",
+      timezone: "America/Toronto",
+      temperature_unit: "celsius",
+      wind_speed_unit: "kmh"
+    });
+    try {
+      const response = await fetch("https://api.open-meteo.com/v1/forecast?" + params.toString());
+      if (!response.ok) throw new Error("Réponse météo indisponible (" + response.status + ")");
+      const data = await response.json();
+      const c = data.current, h = data.hourly, d = data.daily;
+      const [desc, icon] = describe(c.weather_code);
+      $("temperature").textContent = round(c.temperature_2m) + "°";
+      $("description").textContent = desc;
+      $("current-icon").textContent = icon;
+      $("feels").textContent = "Ressenti " + round(c.apparent_temperature) + " °C";
+      $("current-date").textContent = "Maintenant · " + placeLabel;
+      $("wind").textContent = round(c.wind_speed_10m) + " km/h";
+      $("gust").textContent = round(c.wind_gusts_10m) + " km/h";
+      $("humidity").textContent = round(c.relative_humidity_2m) + " %";
+      $("dew").textContent = round(c.dew_point_2m) + " °C";
+      $("precip").textContent = (Number(c.precipitation)||0).toFixed(1) + " mm";
+      $("pressure").textContent = round(c.surface_pressure) + " hPa";
+      $("today-range").textContent = "Aujourd'hui : " + round(d.temperature_2m_min[0]) + "° / " + round(d.temperature_2m_max[0]) + "° · précipitations " + round(d.precipitation_probability_max[0]) + " % max";
+
+      const now = new Date(c.time).getTime();
+      const start = h.time.findIndex(t => new Date(t).getTime() >= now);
+      $("hourly").innerHTML = h.time.slice(Math.max(0,start), Math.max(0,start)+12).map((t,i) => {
+        const ix = Math.max(0,start)+i, [label, ico] = describe(h.weather_code[ix]);
+        return `<div class="hour"><small>${timeLabel(t)}</small><div class="ico">${ico}</div><strong>${round(h.temperature_2m[ix])}°</strong><small>${round(h.precipitation_probability[ix])}% pluie</small></div>`;
+      }).join("");
+
+      $("daily").innerHTML = d.time.map((t,i) => {
+        const [label, ico] = describe(d.weather_code[i]);
+        return `<div class="day"><small>${dayLabel(t)}</small><div class="ico">${ico}</div><div class="range">${round(d.temperature_2m_max[i])}° / ${round(d.temperature_2m_min[i])}°</div><small>${round(d.precipitation_probability_max[i])}% précip.</small></div>`;
+      }).join("");
+
+      $("updated").textContent = "Mis à jour à " + timeLabel(new Date().toISOString()) + " · " + placeLabel;
+      setStatus("Données chargées. Actualisation automatique toutes les 15 minutes.");
+    } catch (error) {
+      setStatus("Impossible de charger la météo : " + error.message + ". Vérifie la connexion puis réessaie.");
+    } finally {
+      $("refresh").disabled = false;
+    }
+  }
+
+  $("refresh").addEventListener("click", loadWeather);
+  $("locate").addEventListener("click", () => {
+    if (!navigator.geolocation) { setStatus("La géolocalisation n'est pas prise en charge par ce navigateur."); return; }
+    setStatus("Demande de position…");
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        latitude = position.coords.latitude;
+        longitude = position.coords.longitude;
+        placeLabel = "Position actuelle";
+        loadWeather();
+      },
+      () => setStatus("Position non disponible ou autorisation refusée. L'emplacement H2P est conservé."),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  });
+
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000);
+</script>
+</body>
+</html>
