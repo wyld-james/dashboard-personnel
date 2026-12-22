@@ -199,7 +199,7 @@ function describe(code, isDay = 1) {
       const now = new Date(c.time).getTime();
       const start = h.time.findIndex(t => new Date(t).getTime() >= now);
       $("hourly").innerHTML = h.time.slice(Math.max(0,start), Math.max(0,start)+12).map((t,i) => {
-        const ix = Math.max(0,start)+i, [label, ico] = describe(h.weather_code[ix]);
+        const ix = Math.max(0,start)+i, [label, ico] = describe(h.weather_code[ix], h.is_day[ix]);
         return `<div class="hour"><small>${timeLabel(t)}</small><div class="ico">${ico}</div><strong>${round(h.temperature_2m[ix])}°</strong><small>${round(h.precipitation_probability[ix])}% pluie</small></div>`;
       }).join("");
 
