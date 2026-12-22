@@ -56,6 +56,16 @@
     .status { margin-top:14px; color:var(--muted); font-size:.82rem; min-height:1.3em; }
     .footer { margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.78rem; }
     a { color:var(--accent); }
+    .observations {
+  grid-column: span 12;
+}
+.station-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
     @media(max-width:760px) {
       main { padding:16px; }
       header { flex-direction:column; }
@@ -105,7 +115,54 @@
         <div class="metric"><div class="metric-label">Pression</div><div class="metric-value" id="pressure">—</div></div>
       </div>
     </article>
+    
+<article class="card observations">
+  <div class="station-heading">
+    <div>
+      <h2>Observations réelles · Station McTavish</h2>
+      <p class="sub">Environnement et Changement climatique Canada</p>
+    </div>
+    <span class="pill"><span class="dot"></span> Station météo</span>
+  </div>
 
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Température</div>
+      <div class="metric-value" id="station-temp">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Humidité</div>
+      <div class="metric-value" id="station-humidity">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Vent</div>
+      <div class="metric-value" id="station-wind">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Direction</div>
+      <div class="metric-value" id="station-direction">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Point de rosée</div>
+      <div class="metric-value" id="station-dew">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Pression à la station</div>
+      <div class="metric-value" id="station-pressure">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Précipitations (1 h)</div>
+      <div class="metric-value" id="station-precip">—</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Neige au sol</div>
+      <div class="metric-value" id="station-snow">—</div>
+    </div>
+  </div>
+
+  <p class="sub" id="station-updated">En attente des observations…</p>
+</article>
+    
     <article class="card hourly">
       <h2>Prochaines heures</h2>
       <div class="hour-list" id="hourly"></div>
