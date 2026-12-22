@@ -236,14 +236,13 @@ async function loadStationObservations() {
     "snw_dpth"
   ];
 
-  const params = new URLSearchParams({
-    f: "json",
-    limit: "5",
-    sortby: "-date_tm-value",
-    url: "CWTA",
-    "_is-minutely_obs-value": "true",
-    properties: fields.join(",")
-  });
+const params = new URLSearchParams({
+  f: "json",
+  limit: "5",
+  sortby: "-date_tm-value",
+  url: "CWTA",
+  properties: fields.join(",")
+});
 
   try {
     const response = await fetch(
