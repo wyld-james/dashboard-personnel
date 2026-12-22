@@ -66,6 +66,21 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+    
+.event-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.event-list li {
+  background: rgba(255,255,255,.035);
+  border: 1px solid #ffffff0b;
+  border-radius: 12px;
+  padding: 12px;
+}
+
     @media(max-width:760px) {
       main { padding:16px; }
       header { flex-direction:column; }
@@ -162,6 +177,17 @@
 
   <p class="sub" id="station-updated">En attente des observations…</p>
 </article>
+
+
+<article class="card observations">
+  <h2>Ce qui s'est passé récemment</h2>
+  <p class="sub" id="history-period">Analyse des dernières 24 heures…</p>
+  <ul class="event-list" id="history-events">
+    <li>Récupération de l'historique météo…</li>
+  </ul>
+  <p class="sub" id="history-note"></p>
+</article>
+
     
     <article class="card hourly">
       <h2>Prochaines heures</h2>
@@ -302,9 +328,232 @@ const params = new URLSearchParams({
   }
 }
 
+
+async function loadRecentEvents() {
+  const list = $("history-events");
+  const period = $("history-period");
+  const note = $("history-note");
+
+  list.replaceChildren();
+  list.textContent = "Récupération de l'historique…";
+  note.textContent = "";
+
+  try {
+    const end = new Date();
+    const start = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+    const middle = new Date((start.getTime() + end.getTime()) / 2);
+
+    const fields = [
+      "date_tm-value",
+      "_is-minutely_obs-value",
+      "dataset",
+      "air_temp",
+      "avg_wnd_spd_10m_pst10mts",
+      "pcpn_amt_pst1hr",
+      "snw_dpth"
+    ];
+
+    async function fetchPeriod(from, to) {
+      const params = new URLSearchParams({
+        f: "json",
+        limit: "800",
+        url: "CWTA",
+        sortby: "date_tm-value",
+        datetime: from.toISOString() + "/" + to.toISOString(),
+        properties: fields.join(",")
+      });
+
+      const response = await fetch(
+        "https://api.weather.gc.ca/collections/swob-realtime/items?" + params
+      );
+
+      if (!response.ok) {
+        throw new Error("Erreur API (" + response.status + ")");
+      }
+
+      const data = await response.json();
+      return data.features || [];
+    }
+
+    // Deux périodes de 12 heures pour limiter la taille des réponses.
+    const batches = await Promise.all([
+      fetchPeriod(start, middle),
+      fetchPeriod(middle, end)
+    ]);
+
+    let records = batches.flat().map(feature => feature.properties);
+
+    // On privilégie les bulletins minute SWOB 1.2.
+    const minuteRecords = records.filter(p =>
+      p["_is-minutely_obs-value"] === true ||
+      p["_is-minutely_obs-value"] === "true" ||
+      String(p.dataset || "").includes("1.2")
+    );
+
+    if (minuteRecords.length > 0) {
+      records = minuteRecords;
+    }
+
+    // Éliminer les éventuels doublons à la jonction des deux périodes.
+    const unique = new Map();
+    records.forEach(p => {
+      if (p["date_tm-value"]) {
+        unique.set(p["date_tm-value"], p);
+      }
+    });
+
+    records = [...unique.values()].sort((a, b) =>
+      new Date(a["date_tm-value"]) - new Date(b["date_tm-value"])
+    );
+
+    if (records.length < 2) {
+      throw new Error("Pas assez d'observations pour établir un historique.");
+    }
+
+    const number = value => {
+      if (value === null || value === undefined || value === "") return null;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : null;
+    };
+
+    const values = key => records
+      .map(p => number(p[key]))
+      .filter(v => v !== null);
+
+    const addEvent = message => {
+      const li = document.createElement("li");
+      li.textContent = message;
+      list.appendChild(li);
+    };
+
+    const temperatures = values("air_temp");
+    const winds = values("avg_wnd_spd_10m_pst10mts");
+    const precipitation = values("pcpn_amt_pst1hr");
+
+    const snowRecords = records
+      .filter(p => number(p.snw_dpth) !== null);
+
+    const format = n => n.toFixed(1).replace(".", ",");
+
+    let eventCount = 0;
+
+    // Température : minimum, maximum et variation.
+    if (temperatures.length > 0) {
+      const min = Math.min(...temperatures);
+      const max = Math.max(...temperatures);
+
+      addEvent(
+        "🌡️ Température : entre " + format(min) +
+        " °C et " + format(max) + " °C."
+      );
+      eventCount++;
+
+      const first = number(records.find(p =>
+        number(p.air_temp) !== null
+      )?.air_temp);
+
+      const last = number([...records].reverse().find(p =>
+        number(p.air_temp) !== null
+      )?.air_temp);
+
+      if (first !== null && last !== null && Math.abs(last - first) >= 3) {
+        addEvent(
+          (last > first ? "↗️" : "↘️") +
+          " La température a " +
+          (last > first ? "augmenté" : "diminué") +
+          " de " + format(Math.abs(last - first)) + " °C sur la période."
+        );
+        eventCount++;
+      }
+    }
+
+    // Précipitations : maximum horaire observé, sans additionner
+    // les valeurs successives qui portent sur des périodes qui se chevauchent.
+    if (precipitation.length > 0) {
+      const maxPrecip = Math.max(...precipitation);
+
+      if (maxPrecip >= 0.2) {
+        addEvent(
+          "🌧️ Précipitations : jusqu'à " +
+          format(maxPrecip) + " mm sur une heure."
+        );
+        eventCount++;
+      } else {
+        addEvent("🌧️ Aucune quantité notable de précipitations sur une heure n'a été mesurée.");
+        eventCount++;
+      }
+    }
+
+    // Neige au sol : comparer les premières et dernières mesures disponibles.
+    if (snowRecords.length >= 2) {
+      const firstSnow = number(snowRecords[0].snw_dpth);
+      const lastSnow = number(snowRecords[snowRecords.length - 1].snw_dpth);
+      const difference = lastSnow - firstSnow;
+
+      if (Math.abs(difference) >= 1) {
+        addEvent(
+          "❄️ La hauteur de neige au sol a " +
+          (difference > 0 ? "augmenté" : "diminué") +
+          " de " + format(Math.abs(difference)) +
+          " cm (de " + format(firstSnow) +
+          " à " + format(lastSnow) + " cm)."
+        );
+      } else {
+        addEvent(
+          "❄️ La hauteur de neige au sol est restée relativement stable, autour de " +
+          format(lastSnow) + " cm."
+        );
+      }
+      eventCount++;
+    }
+
+    // Vent : vitesse maximale observée.
+    if (winds.length > 0) {
+      const maxWind = Math.max(...winds);
+
+      addEvent(
+        "💨 Vent : vitesse maximale mesurée de " +
+        format(maxWind) + " km/h."
+      );
+      eventCount++;
+    }
+
+    if (eventCount === 0) {
+      addEvent("Aucune évolution significative détectée dans les mesures disponibles.");
+    }
+
+    const dateFormat = new Intl.DateTimeFormat("fr-CA", {
+      dateStyle: "short",
+      timeStyle: "short",
+      timeZone: "America/Toronto"
+    });
+
+    period.textContent =
+      "Du " + dateFormat.format(start) +
+      " au " + dateFormat.format(end) +
+      " · Station McTavish";
+
+    note.textContent =
+      records.length + " observations exploitées. " +
+      "Les mesures manquantes ne sont pas interprétées comme des valeurs nulles.";
+
+  } catch (error) {
+    list.replaceChildren();
+    addHistoryError(error.message);
+  }
+
+  function addHistoryError(message) {
+    const li = document.createElement("li");
+    li.textContent = "Historique indisponible : " + message;
+    list.appendChild(li);
+  }
+}
+
+  
   async function loadWeather() {
     $("refresh").disabled = true;
-      loadStationObservations();
+    loadStationObservations();
+    loadRecentEvents();
     setStatus("Récupération des prévisions…");
     const params = new URLSearchParams({
       latitude, longitude,
