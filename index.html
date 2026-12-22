@@ -1154,6 +1154,7 @@ function dayLabel(iso) {
       const c = data.current;
       const h = data.hourly;
       const d = data.daily;
+      console.log("Dates utilisées pour les prévisions :", d.time);
 
       const [desc, icon] = describe(c.weather_code, c.is_day);
 
